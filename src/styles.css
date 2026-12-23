@@ -58,3 +58,40 @@ footer{text-align:center;color:var(--dim);padding:4rem 1rem 2rem}
 /* themed cursor: white arrow, mint pointer on clickable items */
 body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l19 9-8 3-3 8z' fill='%23eef0ff' stroke='%230e1024' stroke-width='2'/%3E%3C/svg%3E") 3 2,auto;min-height:100vh}
 a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M4 3l22 11-9 3-4 10z' fill='%237cf5c8' stroke='%230e1024' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23ff9ab5'/%3E%3C/svg%3E") 4 3,pointer}
+
+/* ---------- Phone layout ---------- */
+@media(max-width:700px){
+html{scroll-padding-top:1rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:static;width:auto;margin:0;padding:1rem 1.25rem 0;background:none;border:0;backdrop-filter:none;align-items:flex-start}
+.logo{font-size:1.15rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:8;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#171a36;border-top:1px solid var(--line)}
+nav a{display:flex;align-items:center;min-height:52px;padding:0 2px;font-size:clamp(.6rem,2.9vw,.8rem);font-weight:600}
+nav a:active{color:var(--mint)}
+.hero{min-height:0;gap:2rem;padding:2rem 0 0;text-align:center}
+.hero>*{min-width:0}
+h1{font-size:clamp(2.8rem,15vw,4.5rem)}
+.lead,.big{font-size:1.15rem}
+.hero .row{flex-direction:column}
+.hero .btn,.project .btn{min-height:54px;font-size:1.05rem}
+.term{text-align:left;box-shadow:0 10px 30px #b69cff22}
+.term img{height:280px}
+.term .row{flex-direction:row;justify-content:center}
+.term button{min-height:46px;flex:1}
+.out{font-size:.95rem}
+section{padding-top:3.5rem}
+h2{font-size:2.2rem;text-align:center}
+.card{padding:1.35rem}
+.project .row{flex-direction:column}
+.art{height:130px}
+.tags li{font-size:.8rem}
+.certs a{display:flex;align-items:center;min-height:48px;font-weight:700}
+#contact .btn:not(.icon){flex:1 1 100%}
+#contact .btn.icon{width:58px;height:58px}
+footer{padding-bottom:1rem}
+}
+@media(max-width:700px){
+body{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+nav{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+nav a{justify-content:center;min-height:46px;font-size:.9rem}
+}
