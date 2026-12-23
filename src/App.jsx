@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import MobileApp from "./MobileApp.jsx";
 import { portfolio as d } from "./data/portfolio.js";
 
 const { intro, about, contact, files } = d;
@@ -33,7 +34,15 @@ const spot = (e) => {
   e.currentTarget.style.setProperty("--y", e.clientY - r.top + "px");
 };
 
+const phone = window.matchMedia("(max-width: 700px), (pointer: coarse) and (max-height: 500px)");
+const watch = (cb) => { phone.addEventListener("change", cb); return () => phone.removeEventListener("change", cb); };
+
 export default function App() {
+  const isPhone = useSyncExternalStore(watch, () => phone.matches);
+  return isPhone ? <MobileApp Icon={Icon} /> : <Desktop />;
+}
+
+function Desktop() {
   const [cmd, setCmd] = useState("whoami");
   return (
     <>
